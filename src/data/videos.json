@@ -70,6 +70,26 @@
     "duration": "0:50"
   },
   {
+    "id": "ball-8",
+    "title": "Бальные платья XIX века: торжественный выход на красной дорожке",
+    "categorySlug": "ball",
+    "categoryLabel": "Бальные платья",
+    "description": "Белоснежное бальное платье с золотым кружевным корсажем, пышным кринолином, шелковыми перчатками и колье в парадном дворцовом зале.",
+    "videoUrl": "/videos/ball-8.mp4",
+    "posterUrl": "/videos/ball-8-poster.webp",
+    "duration": "0:27"
+  },
+  {
+    "id": "ball-9",
+    "title": "Бальные платья XIX века: сапфировый бархат и кружевной веер",
+    "categorySlug": "ball",
+    "categoryLabel": "Бальные платья",
+    "description": "Благородный сапфировый бархат, открытые плечи, жемчужное колье и изящный веер в вечерних огнях исторического центра.",
+    "videoUrl": "/videos/ball-9.mp4",
+    "posterUrl": "/videos/ball-9-poster.webp",
+    "duration": "0:30"
+  },
+  {
     "id": "newyear",
     "title": "Новогодние исторические образы и бальные платья",
     "categorySlug": "ball",
@@ -141,6 +161,36 @@
     "duration": "0:19"
   },
   {
+    "id": "mulan",
+    "title": "Этнические костюмы: воинственный образ Мулан с вороным конем",
+    "categorySlug": "ethnic-costumes",
+    "categoryLabel": "Этнические Костюмы",
+    "description": "Атмосферный восточный образ воительницы Мулан: алый кафтан, стилизованные чешуйчатые доспехи и верный вороной конь на природе.",
+    "videoUrl": "/videos/mulan.mp4",
+    "posterUrl": "/videos/mulan-poster.webp",
+    "duration": "0:28"
+  },
+  {
+    "id": "ethnic-4",
+    "title": "Индийские костюмы: танец в алом шелке и золотых браслетах",
+    "categorySlug": "ethnic-costumes",
+    "categoryLabel": "Этнические Костюмы",
+    "description": "Традиционный алый наряд с золотой каймой, звенящие браслеты хатпхул, ожерелья и пластика классического индийского танца.",
+    "videoUrl": "/videos/ethnic-4.mp4",
+    "posterUrl": "/videos/ethnic-4-poster.webp",
+    "duration": "0:58"
+  },
+  {
+    "id": "ethnic-5",
+    "title": "Индийские костюмы: коллекция черных сари с золотой вышивкой",
+    "categorySlug": "ethnic-costumes",
+    "categoryLabel": "Этнические Костюмы",
+    "description": "Коллекция аутентичных индийских сари: глубокий черный шифон с богатой золотой вышивкой, традиционный нат и массивные украшения.",
+    "videoUrl": "/videos/ethnic-5.mp4",
+    "posterUrl": "/videos/ethnic-5-poster.webp",
+    "duration": "0:28"
+  },
+  {
     "id": "furs",
     "title": "Роскошный мех и накидки",
     "categorySlug": "furs",
@@ -151,6 +201,16 @@
     "duration": "0:58"
   },
   {
+    "id": "furs-2",
+    "title": "Мех и накидки: изумрудный атлас и белоснежная горжетка",
+    "categorySlug": "furs",
+    "categoryLabel": "Мех и накидки",
+    "description": "Вечерний кинематографичный шик: струящийся изумрудный атлас с открытой спиной в дуэте с роскошной белой меховой горжеткой.",
+    "videoUrl": "/videos/furs-2.mp4",
+    "posterUrl": "/videos/furs-2-poster.webp",
+    "duration": "0:28"
+  },
+  {
     "id": "medieval",
     "title": "Средневековые и сказочные платья",
     "categorySlug": "medieval",
@@ -159,5 +219,15 @@
     "videoUrl": "/videos/medieval.mp4",
     "posterUrl": "/videos/medieval-poster.webp",
     "duration": "0:36"
+  },
+  {
+    "id": "medieval-2",
+    "title": "Исторические платья: бордовый жаккард в стиле Леди Винтер",
+    "categorySlug": "medieval",
+    "categoryLabel": "Средневековье",
+    "description": "Роскошное историческое платье в духе Миледи де Винтер: глубокий бордовый жаккард с золотым узором и рукавами-крыльями в зимнем пейзаже.",
+    "videoUrl": "/videos/medieval-2.mp4",
+    "posterUrl": "/videos/medieval-2-poster.webp",
+    "duration": "0:24"
   }
 ]
