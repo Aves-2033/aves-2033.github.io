@@ -342,7 +342,9 @@
             "Залог": "8 000 ₽",
             "Особенности": "На ленте"
         },
-        "slug": "uzkaya-gorzhetka-iz-norki-krestovki"
+        "slug": "uzkaya-gorzhetka-iz-norki-krestovki",
+        "hidden": true,
+        "updatedAt": "2026-11-26T17:17:59.413Z"
     },
     {
         "id": 119,
@@ -1814,9 +1816,13 @@
         "price": 7000,
         "category": "ball",
         "images": [
+            "https://res.cloudinary.com/dfphvshby/image/upload/v1795743546/aves-web/product_345_1795743546358_cs8ky.jpg",
             "https://res.cloudinary.com/dfphvshby/image/upload/v1778582859/aves-web/product_345_1.jpg",
             "https://res.cloudinary.com/dfphvshby/image/upload/v1778582860/aves-web/product_345_2.jpg",
-            "https://res.cloudinary.com/dfphvshby/image/upload/v1778582861/aves-web/product_345_3.jpg"
+            "https://res.cloudinary.com/dfphvshby/image/upload/v1778582861/aves-web/product_345_3.jpg",
+            "https://res.cloudinary.com/dfphvshby/image/upload/v1795743544/aves-web/product_345_1795743543918_nrhzh.jpg",
+            "https://res.cloudinary.com/dfphvshby/image/upload/v1795743545/aves-web/product_345_1795743545537_cc7gz.jpg",
+            "https://res.cloudinary.com/dfphvshby/image/upload/v1795743547/aves-web/product_345_1795743547213_t6zgz.jpg"
         ],
         "description": "Великолепное платье на 19 век. Подходит для балов, мероприятий и фотосессий.",
         "details": {
@@ -1828,7 +1834,7 @@
         },
         "slug": "balnoe-plate-gertsoginya",
         "hidden": false,
-        "updatedAt": "2026-11-06T01:37:38.406Z"
+        "updatedAt": "2026-11-27T01:47:33.910Z"
     },
     {
         "id": 401,
@@ -12705,15 +12711,17 @@
         "price": 1000,
         "category": "headwear",
         "images": [
-            "https://res.cloudinary.com/dfphvshby/image/upload/v1783801421/aves-web/product_1743_1783801419893.jpg"
+            "https://res.cloudinary.com/dfphvshby/image/upload/v1795715297/aves-web/product_1743_1795715282411_0z6w3.jpg"
         ],
         "description": "Декорирован кристаллами сваровски, перьями и натуральными камнями (сердолик, агат, гранат, нефрит, хризопраз)",
         "details": {
             "Размер": "56",
-            "Аренда": "1000 ₽",
-            "Залог": "5000 ₽"
+            "Аренда": "1 000 ₽",
+            "Залог": "5 000 ₽"
         },
-        "slug": "muzhskoy-indiyskiy-golovnoy-ubor"
+        "slug": "muzhskoy-indiyskiy-golovnoy-ubor",
+        "updatedAt": "2026-11-26T17:51:45.347Z",
+        "hidden": false
     },
     {
         "id": 1744,
@@ -13025,5 +13033,149 @@
         "hidden": false,
         "createdAt": "2026-10-18T10:39:32.171Z",
         "updatedAt": "2026-10-18T10:40:55.029Z"
+    },
+    {
+        "id": 1759,
+        "title": "Мужской индийский головной убор",
+        "price": 1000,
+        "category": "headwear",
+        "images": [
+            "https://res.cloudinary.com/dfphvshby/image/upload/v1795716236/aves-web/product_1759_1795716221826_ou9io.jpg",
+            "https://res.cloudinary.com/dfphvshby/image/upload/v1795716221/aves-web/product_1759_1795716212956_y2zgz.jpg",
+            "https://res.cloudinary.com/dfphvshby/image/upload/v1795716245/aves-web/product_1759_1795716236577_yqhee.jpg"
+        ],
+        "description": "Декорирован кристаллами",
+        "details": {
+            "Размер": "58",
+            "Аренда": "1 000 ₽",
+            "Залог": "5 000 ₽"
+        },
+        "slug": "muzhskoy-indiyskiy-golovnoy-ubor-1759",
+        "hidden": false,
+        "createdAt": "2026-11-26T18:03:32.923Z",
+        "updatedAt": "2026-11-26T18:26:48.693Z"
+    },
+    {
+        "id": 1760,
+        "title": "Летняя шляпка",
+        "price": 1000,
+        "category": "headwear",
+        "images": [
+            "https://res.cloudinary.com/dfphvshby/image/upload/v1795718359/aves-web/product_1760_1795718323658_ca3q6.jpg",
+            "https://res.cloudinary.com/dfphvshby/image/upload/v1795718369/aves-web/product_1760_1795718360077_9bjhl.jpg",
+            "https://res.cloudinary.com/dfphvshby/image/upload/v1795718392/aves-web/product_1760_1795718369136_1tas0.jpg"
+        ],
+        "description": "",
+        "details": {
+            "Аренда": "1 000 ₽",
+            "Залог": "5 000 ₽"
+        },
+        "slug": "letnyaya-shlyapka",
+        "hidden": false,
+        "createdAt": "2026-11-26T18:36:42.169Z",
+        "updatedAt": "2026-11-26T20:43:34.191Z"
+    },
+    {
+        "id": 1761,
+        "title": "Народное платье",
+        "price": 1500,
+        "category": "ethnic-costumes",
+        "images": [
+            "https://res.cloudinary.com/dfphvshby/image/upload/v1795726092/aves-web/product_1761_1795726073346_shs5a.jpg"
+        ],
+        "description": "Мексика, ручная вышивка",
+        "details": {
+            "Размер": "42-44",
+            "Аренда": "1 500 ₽",
+            "Залог": "4 000 ₽"
+        },
+        "slug": "narodnoe-plate",
+        "hidden": false,
+        "createdAt": "2026-11-26T20:47:53.299Z",
+        "updatedAt": "2026-11-27T00:18:57.302Z"
+    },
+    {
+        "id": 1762,
+        "title": "Историческое платье \"Фрейлина\"",
+        "price": 15000,
+        "category": "ball",
+        "images": [
+            "https://res.cloudinary.com/dfphvshby/image/upload/v1795739520/aves-web/product_1762_1795739519109_7dta5.jpg",
+            "https://res.cloudinary.com/dfphvshby/image/upload/v1795739521/aves-web/product_1762_1795739521076_ua3fe.jpg",
+            "https://res.cloudinary.com/dfphvshby/image/upload/v1795739522/aves-web/product_1762_1795739521908_1zr1a.jpg",
+            "https://res.cloudinary.com/dfphvshby/image/upload/v1795739523/aves-web/product_1762_1795739522805_lrsr9.jpg",
+            "https://res.cloudinary.com/dfphvshby/image/upload/v1795739524/aves-web/product_1762_1795739524026_ov9sx.jpg"
+        ],
+        "description": "Стилизация на 18 век",
+        "details": {
+            "Размер": "42-46-170",
+            "Аренда": "15 000 ₽",
+            "Залог": "35 000 ₽"
+        },
+        "slug": "istoricheskoe-plate-stilizatsiya-na-18-vek-freylina",
+        "hidden": false,
+        "createdAt": "2026-11-27T00:31:59.062Z",
+        "updatedAt": "2026-11-27T01:27:18.102Z"
+    },
+    {
+        "id": 1763,
+        "title": "Бальное платье \"Незабудка\"",
+        "price": 4000,
+        "category": "ball",
+        "images": [
+            "https://res.cloudinary.com/dfphvshby/image/upload/v1795742998/aves-web/product_1763_1795742998577_ml0q3.jpg",
+            "https://res.cloudinary.com/dfphvshby/image/upload/v1795742997/aves-web/product_1763_1795742996578_jvhtf.jpg",
+            "https://res.cloudinary.com/dfphvshby/image/upload/v1795742999/aves-web/product_1763_1795742999556_9pz3v.jpg",
+            "https://res.cloudinary.com/dfphvshby/image/upload/v1795743000/aves-web/product_1763_1795743000469_2evnw.jpg"
+        ],
+        "description": "Стилизация на Ампир",
+        "details": {},
+        "slug": "balnoe-plate-nezabudka",
+        "hidden": false,
+        "createdAt": "2026-11-27T01:29:56.539Z",
+        "updatedAt": "2026-11-27T01:35:23.556Z"
+    },
+    {
+        "id": 1764,
+        "title": "Платье бальное \"Рябина\"",
+        "price": 3000,
+        "category": "ball",
+        "images": [
+            "https://res.cloudinary.com/dfphvshby/image/upload/v1795744108/aves-web/product_1764_1795744108092_ldclt.jpg",
+            "https://res.cloudinary.com/dfphvshby/image/upload/v1795744106/aves-web/product_1764_1795744105626_20kcz.jpg",
+            "https://res.cloudinary.com/dfphvshby/image/upload/v1795744107/aves-web/product_1764_1795744107288_rlpnv.jpg",
+            "https://res.cloudinary.com/dfphvshby/image/upload/v1795744108/aves-web/product_1764_1795744108854_v0k58.jpg"
+        ],
+        "description": "Стилизация на Ампир",
+        "details": {
+            "Размер": "42-46-170",
+            "Аренда": "3 000 ₽",
+            "Залог": "10 000 ₽"
+        },
+        "slug": "plate-balnoe-ryabina",
+        "hidden": false,
+        "createdAt": "2026-11-27T01:48:25.587Z",
+        "updatedAt": "2026-11-27T02:01:59.815Z"
+    },
+    {
+        "id": 1765,
+        "title": "Платье бальное\"Фрезия\"",
+        "price": 3000,
+        "category": "ball",
+        "images": [
+            "https://res.cloudinary.com/dfphvshby/image/upload/v1795745305/aves-web/product_1765_1795745305336_xrfg9.jpg",
+            "https://res.cloudinary.com/dfphvshby/image/upload/v1795745304/aves-web/product_1765_1795745303593_v50hu.jpg",
+            "https://res.cloudinary.com/dfphvshby/image/upload/v1795745306/aves-web/product_1765_1795745306253_sdurp.jpg"
+        ],
+        "description": "Cтилизация на Ампир ",
+        "details": {
+            "Размер": "42-44-165",
+            "Аренда": "3 000 ₽",
+            "Залог": "10 000 ₽"
+        },
+        "slug": "plate-balnoe-freziya",
+        "hidden": false,
+        "createdAt": "2026-11-27T02:08:23.546Z",
+        "updatedAt": "2026-11-27T04:34:55.473Z"
     }
 ]
