@@ -2096,12 +2096,12 @@
         "category": "ball",
         "images": [
             "https://res.cloudinary.com/dfphvshby/image/upload/v1795743546/aves-web/product_345_1795743546358_cs8ky.jpg",
+            "https://res.cloudinary.com/dfphvshby/image/upload/v1795743547/aves-web/product_345_1795743547213_t6zgz.jpg",
+            "https://res.cloudinary.com/dfphvshby/image/upload/v1795743545/aves-web/product_345_1795743545537_cc7gz.jpg",
+            "https://res.cloudinary.com/dfphvshby/image/upload/v1795743544/aves-web/product_345_1795743543918_nrhzh.jpg",
             "https://res.cloudinary.com/dfphvshby/image/upload/v1778582859/aves-web/product_345_1.jpg",
             "https://res.cloudinary.com/dfphvshby/image/upload/v1778582860/aves-web/product_345_2.jpg",
-            "https://res.cloudinary.com/dfphvshby/image/upload/v1778582861/aves-web/product_345_3.jpg",
-            "https://res.cloudinary.com/dfphvshby/image/upload/v1795743544/aves-web/product_345_1795743543918_nrhzh.jpg",
-            "https://res.cloudinary.com/dfphvshby/image/upload/v1795743545/aves-web/product_345_1795743545537_cc7gz.jpg",
-            "https://res.cloudinary.com/dfphvshby/image/upload/v1795743547/aves-web/product_345_1795743547213_t6zgz.jpg"
+            "https://res.cloudinary.com/dfphvshby/image/upload/v1778582861/aves-web/product_345_3.jpg"
         ],
         "description": "Великолепное платье на 19 век. Подходит для балов, мероприятий и фотосессий.",
         "details": {
@@ -2113,7 +2113,7 @@
         },
         "slug": "balnoe-plate-gertsoginya",
         "hidden": false,
-        "updatedAt": "2026-11-27T01:47:33.910Z",
+        "updatedAt": "2026-11-28T08:50:13.156Z",
         "colors": [
             "синий"
         ]

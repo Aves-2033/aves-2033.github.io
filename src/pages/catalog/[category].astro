@@ -227,8 +227,8 @@ const seo = categorySEO[category as string] ?? {
 
   <section class="section catalog-section">
     <div class="container">
-      <!-- Центрированный тулбар фильтрации по цвету (Вариант А) -->
-      <div class="catalog-toolbar">
+      <!-- Центрированный тулбар фильтрации по цвету (временно скрыт по запросу) -->
+      <div class="catalog-toolbar" style="display: none;">
         <div class="catalog-toolbar-inner">
           <span class="toolbar-label">Цвет:</span>
 
@@ -268,6 +268,19 @@ const seo = categorySEO[category as string] ?? {
         <button class="btn btn-outline" id="resetFiltersBtn">Сбросить цвет</button>
       </div>
 
+      <!-- Компактный переключатель сортировки -->
+      <div class="catalog-sort-bar">
+        <span class="sort-bar-label">Сортировка:</span>
+        <div class="sort-switcher" role="radiogroup" aria-label="Сортировка нарядов">
+          <button type="button" class="sort-btn active" data-sort="newest" role="radio" aria-checked="true">
+            Сначала новые
+          </button>
+          <button type="button" class="sort-btn" data-sort="colors" role="radio" aria-checked="false">
+            По цветам
+          </button>
+        </div>
+      </div>
+
       <div class="catalog-grid" id="catalogGrid" role="list">
         {categoryProducts.map((product: any) => {
             // Find its real global index for the client side modal to work
@@ -283,6 +296,7 @@ const seo = categorySEO[category as string] ?? {
                 slug={product.slug}
                 description={product.description}
                 colors={product.colors}
+                updatedAt={product.updatedAt}
               />
             )
         })}

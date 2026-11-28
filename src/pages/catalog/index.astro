@@ -52,36 +52,11 @@ const breadcrumbSchema = {
   ]
 };
 
-const COLOR_SORT_ORDER = [
-  'черный',
-  'белый',
-  'красный',
-  'синий',
-  'зеленый',
-  'золотой',
-  'розовый',
-  'фиолетовый',
-  'бежевый',
-  'серый'
-];
-
 const sortedProducts = [...visibleProducts].sort((a: any, b: any) => {
-  const colorA = a.colors?.[0] || '';
-  const colorB = b.colors?.[0] || '';
-
-  const indexA = COLOR_SORT_ORDER.indexOf(colorA);
-  const indexB = COLOR_SORT_ORDER.indexOf(colorB);
-
-  const orderA = indexA === -1 ? 999 : indexA;
-  const orderB = indexB === -1 ? 999 : indexB;
-
-  if (orderA !== orderB) {
-    return orderA - orderB;
-  }
-
   const timeA = a.updatedAt ? new Date(a.updatedAt).getTime() : 0;
   const timeB = b.updatedAt ? new Date(b.updatedAt).getTime() : 0;
-  return timeB - timeA;
+  if (timeB !== timeA) return timeB - timeA;
+  return a.id - b.id;
 });
 
 // Schema: ItemList for all products
@@ -190,6 +165,19 @@ const combinedSchema = [breadcrumbSchema, itemListSchema];
         <button class="btn btn-outline" id="resetFiltersBtn">Сбросить цвет</button>
       </div>
 
+      <!-- Компактный переключатель сортировки -->
+      <div class="catalog-sort-bar">
+        <span class="sort-bar-label">Сортировка:</span>
+        <div class="sort-switcher" role="radiogroup" aria-label="Сортировка нарядов">
+          <button type="button" class="sort-btn active" data-sort="newest" role="radio" aria-checked="true">
+            Сначала новые
+          </button>
+          <button type="button" class="sort-btn" data-sort="colors" role="radio" aria-checked="false">
+            По цветам
+          </button>
+        </div>
+      </div>
+
       <div class="catalog-grid" id="catalogGrid" role="list" aria-label="Каталог платьев">
         {sortedProducts.map((product: any) => {
           const realIndex = products.findIndex(p => p.id === product.id);
@@ -204,6 +192,7 @@ const combinedSchema = [breadcrumbSchema, itemListSchema];
               slug={product.slug}
               description={product.description}
               colors={product.colors}
+              updatedAt={product.updatedAt}
             />
           );
         })}

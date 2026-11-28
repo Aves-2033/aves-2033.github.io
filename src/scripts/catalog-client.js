@@ -18,9 +18,15 @@ const ITEMS_PER_PAGE = 20;
 let currentPage = 1;
 let activeFilter = 'all';
 let activeColor = 'all';
+let activeSort = 'newest';
 let allCards = [];
 let filteredCards = [];
 let products = [];
+
+const COLOR_SORT_ORDER = [
+    'черный', 'белый', 'красный', 'синий', 'зеленый', 
+    'золотой', 'розовый', 'фиолетовый', 'бежевый', 'серый'
+];
 
 // Загрузка полных данных товаров для модалок
 async function fetchProducts() {
@@ -47,9 +53,10 @@ async function fetchProducts() {
 }
 
 // Применить фильтр по категории и/или цвету
-function applyFilter(category = activeFilter, color = activeColor) {
+function applyFilter(category = activeFilter, color = activeColor, sort = activeSort) {
     activeFilter = category;
     activeColor = color;
+    activeSort = sort;
     currentPage = 1;
 
     const grid = document.getElementById('catalogGrid');
@@ -75,6 +82,29 @@ function applyFilter(category = activeFilter, color = activeColor) {
             const wA = Number(a.dataset.mensWeight || 50);
             const wB = Number(b.dataset.mensWeight || 50);
             return wA - wB;
+        });
+    } else if (activeSort === 'colors') {
+        filteredCards.sort((a, b) => {
+            const colorA = (a.dataset.colors || '').split(',')[0]?.trim().toLowerCase() || '';
+            const colorB = (b.dataset.colors || '').split(',')[0]?.trim().toLowerCase() || '';
+            const idxA = COLOR_SORT_ORDER.indexOf(colorA);
+            const idxB = COLOR_SORT_ORDER.indexOf(colorB);
+            const orderA = idxA === -1 ? 999 : idxA;
+            const orderB = idxB === -1 ? 999 : idxB;
+            if (orderA !== orderB) return orderA - orderB;
+
+            const timeA = Number(a.dataset.updated || 0);
+            const timeB = Number(b.dataset.updated || 0);
+            if (timeB !== timeA) return timeB - timeA;
+            return Number(b.dataset.id || 0) - Number(a.dataset.id || 0);
+        });
+    } else {
+        // 'newest'
+        filteredCards.sort((a, b) => {
+            const timeA = Number(a.dataset.updated || 0);
+            const timeB = Number(b.dataset.updated || 0);
+            if (timeB !== timeA) return timeB - timeA;
+            return Number(b.dataset.id || 0) - Number(a.dataset.id || 0);
         });
     }
 
@@ -212,6 +242,20 @@ function initCatalog() {
 
     const urlParams = new URLSearchParams(window.location.search);
     const urlCategory = urlParams.get('category');
+
+    // Переключатель сортировки (Сначала новые / По цветам)
+    const sortBtns = document.querySelectorAll('.sort-btn');
+    sortBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            sortBtns.forEach(b => {
+                b.classList.remove('active');
+                b.setAttribute('aria-checked', 'false');
+            });
+            btn.classList.add('active');
+            btn.setAttribute('aria-checked', 'true');
+            applyFilter(activeFilter, activeColor, btn.dataset.sort);
+        });
+    });
 
     const filterBtns = document.querySelectorAll('.filter-btn');
     filterBtns.forEach(btn => {
