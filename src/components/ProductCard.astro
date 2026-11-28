@@ -10,9 +10,10 @@ interface Props {
   id: number;
   slug: string;
   description?: string;
+  colors?: string[];
 }
 
-const { title, price, image, category, index, id, slug, description } = Astro.props;
+const { title, price, image, category, index, id, slug, description, colors } = Astro.props;
 
 const formattedPrice = price != null ? price.toLocaleString('ru-RU') + ' ₽' : 'Нет данных';
 
@@ -21,6 +22,7 @@ const optimizedImage = image.includes('/upload/')
   : image;
 
 const mensWeight = category === 'mens' ? getMensGroupWeight({ title, description }) : undefined;
+const colorsAttr = colors && Array.isArray(colors) ? colors.join(',') : '';
 ---
 
 <article
@@ -30,6 +32,7 @@ const mensWeight = category === 'mens' ? getMensGroupWeight({ title, description
   data-index={index}
   data-id={id}
   data-mens-weight={mensWeight}
+  data-colors={colorsAttr}
 >
   <div class="card-image">
     <a href={`/product/${slug}`} class="image-seo-link" tabindex="-1" aria-hidden="true">

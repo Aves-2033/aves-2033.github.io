@@ -2712,4 +2712,201 @@ img {
   to { transform: translateY(0); }
 }
 
+/* ============================================================
+   CATALOG TOOLBAR & LUXURY COLOR FILTER (CENTERED OPTION A)
+   ============================================================ */
+.catalog-toolbar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px 0 22px;
+  margin-bottom: 26px;
+  border-bottom: 1px solid rgba(197, 160, 89, 0.25);
+  position: relative;
+  width: 100%;
+}
+
+.catalog-toolbar-inner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.toolbar-label {
+  font-family: var(--font-heading);
+  font-size: 19px;
+  color: var(--accent-color, #2e4634);
+  font-style: italic;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  display: inline-block;
+  padding-bottom: 1px;
+}
+
+.color-swatches-strip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.color-swatch-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.color-swatch-btn .swatch-circle {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  transition: all 0.22s ease;
+  display: block;
+}
+
+/* Кнопка "Все" */
+.color-swatch-btn[data-color="all"] {
+  width: auto;
+  min-width: 44px;
+  height: 26px;
+  border-radius: 13px;
+  padding: 0 11px;
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid rgba(197, 160, 89, 0.35);
+  transition: all 0.22s ease;
+}
+
+.swatch-all-text {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--accent-color, #2e4634);
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.color-swatch-btn[data-color="all"]:hover {
+  background: #fff;
+  border-color: var(--gold-color, #c5a059);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.color-swatch-btn[data-color="all"].active {
+  background: var(--accent-color, #2e4634);
+  border-color: var(--accent-color, #2e4634);
+  box-shadow: 0 2px 8px rgba(46, 70, 52, 0.25);
+}
+
+.color-swatch-btn[data-color="all"].active .swatch-all-text {
+  color: #fff;
+}
+
+/* Hover & Active свотчей */
+.color-swatch-btn:not([data-color="all"]):hover .swatch-circle {
+  transform: scale(1.22);
+  box-shadow: 0 3px 9px rgba(0, 0, 0, 0.28);
+}
+
+.color-swatch-btn:not([data-color="all"]).active .swatch-circle {
+  transform: scale(1.15);
+  box-shadow: 0 0 0 2px var(--bg-color, #fdf5e6), 0 0 0 4.5px var(--gold-color, #c5a059);
+}
+
+.toolbar-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  color: var(--text-muted, #555045);
+  line-height: 1;
+}
+
+.toolbar-current-color {
+  font-weight: 600;
+  color: var(--text-main, #1a1a1a);
+}
+
+.toolbar-count {
+  font-size: 13px;
+  color: #8c8273;
+}
+
+.btn-clear-color {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  background: rgba(197, 160, 89, 0.18);
+  border: 1px solid rgba(197, 160, 89, 0.4);
+  border-radius: 50%;
+  color: #555045;
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.2s ease;
+}
+
+.btn-clear-color:hover {
+  background: #b31b2c;
+  border-color: #b31b2c;
+  color: #fff;
+  transform: scale(1.12);
+}
+
+/* Состояние "Ничего не найдено" */
+.catalog-empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  background: rgba(255, 255, 255, 0.35);
+  border: 1px dashed rgba(197, 160, 89, 0.45);
+  border-radius: 12px;
+  margin: 10px 0 40px;
+}
+
+.catalog-empty-state p {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  color: var(--accent-color, #2e4634);
+  margin-bottom: 16px;
+  font-style: italic;
+}
+
+/* Адаптивность для мобильных */
+@media (max-width: 900px) {
+  .catalog-toolbar-inner {
+    width: 100%;
+    justify-content: flex-start;
+    gap: 10px;
+  }
+
+  .color-swatches-strip {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding: 4px 2px 8px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    flex: 1;
+  }
+
+  .color-swatches-strip::-webkit-scrollbar {
+    display: none;
+  }
+
+  .color-swatch-btn {
+    flex-shrink: 0;
+  }
+}
+
 

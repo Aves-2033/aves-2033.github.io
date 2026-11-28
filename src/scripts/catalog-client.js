@@ -17,6 +17,7 @@ import {
 const ITEMS_PER_PAGE = 20;
 let currentPage = 1;
 let activeFilter = 'all';
+let activeColor = 'all';
 let allCards = [];
 let filteredCards = [];
 let products = [];
@@ -45,37 +46,72 @@ async function fetchProducts() {
     }
 }
 
-// Применить фильтр
-function applyFilter(category) {
+// Применить фильтр по категории и/или цвету
+function applyFilter(category = activeFilter, color = activeColor) {
     activeFilter = category;
+    activeColor = color;
     currentPage = 1;
 
     const grid = document.getElementById('catalogGrid');
+    const emptyMsg = document.getElementById('catalogEmptyMsg');
+    const counterEl = document.getElementById('colorFilterCounter');
 
-    if (category === 'all') {
-        filteredCards = [...allCards];
-        if (grid) {
-            allCards.forEach(card => grid.appendChild(card));
-        }
-    } else {
-        filteredCards = allCards.filter(card => card.dataset.category === category);
-        if (category === 'mens') {
-            filteredCards.sort((a, b) => {
-                const wA = Number(a.dataset.mensWeight || 50);
-                const wB = Number(b.dataset.mensWeight || 50);
-                return wA - wB;
-            });
-            if (grid) {
-                filteredCards.forEach(card => grid.appendChild(card));
-            }
-        } else if (grid) {
-            allCards.forEach(card => grid.appendChild(card));
-        }
+    // Фильтруем карточки по категории И цвету
+    filteredCards = allCards.filter(card => {
+        const cardCat = card.dataset.category;
+        const cardColors = (card.dataset.colors || '')
+            .split(',')
+            .map(c => c.trim().toLowerCase())
+            .filter(Boolean);
+
+        const matchesCategory = activeFilter === 'all' || cardCat === activeFilter;
+        const matchesColor = activeColor === 'all' || cardColors.includes(activeColor.toLowerCase());
+
+        return matchesCategory && matchesColor;
+    });
+
+    if (activeFilter === 'mens') {
+        filteredCards.sort((a, b) => {
+            const wA = Number(a.dataset.mensWeight || 50);
+            const wB = Number(b.dataset.mensWeight || 50);
+            return wA - wB;
+        });
+    }
+
+    if (grid) {
+        filteredCards.forEach(card => grid.appendChild(card));
     }
 
     allCards.forEach(card => {
         card.style.display = 'none';
     });
+
+    // Показываем/скрываем заглушку если ничего не найдено
+    if (emptyMsg) {
+        emptyMsg.style.display = filteredCards.length === 0 ? 'block' : 'none';
+    }
+
+    // Обновляем счётчик товаров и текст активного цвета
+    if (counterEl) {
+        counterEl.textContent = `(${filteredCards.length})`;
+    }
+
+    const activeColorNameEl = document.getElementById('activeColorName');
+    const resetColorBtn = document.getElementById('resetColorFilterBtn');
+
+    if (activeColorNameEl) {
+        if (activeColor === 'all') {
+            activeColorNameEl.style.display = 'none';
+        } else {
+            const activeSwatch = document.querySelector(`.color-swatch-btn[data-color="${activeColor}"]`);
+            activeColorNameEl.textContent = activeSwatch?.dataset.label || activeColor;
+            activeColorNameEl.style.display = 'inline';
+        }
+    }
+
+    if (resetColorBtn) {
+        resetColorBtn.style.display = activeColor === 'all' ? 'none' : 'inline-flex';
+    }
 
     showPage();
     updateLoadMoreButton();
@@ -186,9 +222,43 @@ function initCatalog() {
             });
             btn.classList.add('active');
             btn.setAttribute('aria-pressed', 'true');
-            applyFilter(btn.dataset.filter);
+            applyFilter(btn.dataset.filter, activeColor);
         });
     });
+
+    // Обработчик цветных кнопок-свотчей
+    const colorSwatches = document.querySelectorAll('.color-swatch-btn');
+    colorSwatches.forEach(swatch => {
+        swatch.addEventListener('click', () => {
+            colorSwatches.forEach(s => {
+                s.classList.remove('active');
+                s.setAttribute('aria-pressed', 'false');
+            });
+            swatch.classList.add('active');
+            swatch.setAttribute('aria-pressed', 'true');
+            applyFilter(activeFilter, swatch.dataset.color);
+        });
+    });
+
+    // Кнопка сброса цвета в тулбаре
+    const resetColorBtn = document.getElementById('resetColorFilterBtn');
+    if (resetColorBtn) {
+        resetColorBtn.addEventListener('click', () => {
+            const allSwatch = document.querySelector('.color-swatch-btn[data-color="all"]');
+            if (allSwatch) allSwatch.click();
+            else applyFilter(activeFilter, 'all');
+        });
+    }
+
+    // Кнопка сброса цвета в блоке пустого результата
+    const resetEmptyBtn = document.getElementById('resetFiltersBtn');
+    if (resetEmptyBtn) {
+        resetEmptyBtn.addEventListener('click', () => {
+            const allSwatch = document.querySelector('.color-swatch-btn[data-color="all"]');
+            if (allSwatch) allSwatch.click();
+            else applyFilter(activeFilter, 'all');
+        });
+    }
 
     const loadMoreBtn = document.getElementById('loadMoreBtn');
     if (loadMoreBtn) {

@@ -14,6 +14,8 @@ import {
 
 let products = [];
 let allCards = [];
+let filteredCards = [];
+let activeColor = 'all';
 
 async function fetchProducts() {
     try {
@@ -37,6 +39,51 @@ async function fetchProducts() {
     }
 }
 
+function applyCategoryColorFilter(color) {
+    activeColor = color;
+    const emptyMsg = document.getElementById('catalogEmptyMsg');
+    const counterEl = document.getElementById('colorFilterCounter');
+
+    filteredCards = allCards.filter(card => {
+        if (activeColor === 'all') return true;
+        const cardColors = (card.dataset.colors || '')
+            .split(',')
+            .map(c => c.trim().toLowerCase())
+            .filter(Boolean);
+        return cardColors.includes(activeColor.toLowerCase());
+    });
+
+    allCards.forEach(card => {
+        const isVisible = filteredCards.includes(card);
+        card.style.display = isVisible ? '' : 'none';
+    });
+
+    if (emptyMsg) {
+        emptyMsg.style.display = filteredCards.length === 0 ? 'block' : 'none';
+    }
+
+    if (counterEl) {
+        counterEl.textContent = `(${filteredCards.length})`;
+    }
+
+    const activeColorNameEl = document.getElementById('activeColorName');
+    const resetColorBtn = document.getElementById('resetColorFilterBtn');
+
+    if (activeColorNameEl) {
+        if (activeColor === 'all') {
+            activeColorNameEl.style.display = 'none';
+        } else {
+            const activeSwatch = document.querySelector(`.color-swatch-btn[data-color="${activeColor}"]`);
+            activeColorNameEl.textContent = activeSwatch?.dataset.label || activeColor;
+            activeColorNameEl.style.display = 'inline';
+        }
+    }
+
+    if (resetColorBtn) {
+        resetColorBtn.style.display = activeColor === 'all' ? 'none' : 'inline-flex';
+    }
+}
+
 function openCategoryModal(index) {
     if (!products.length) return;
     
@@ -56,12 +103,12 @@ function openCategoryModal(index) {
     modal.setAttribute('aria-modal', 'true');
     modal.setAttribute('aria-labelledby', 'modal-title');
 
-    // Find position of this card in the current DOM grid to calculate next/prev buttons
-    const currentCard = allCards.find(c => parseInt(c.dataset.index) === index);
-    const viewIndex = allCards.indexOf(currentCard);
+    // Find position of this card in the current filtered cards to calculate next/prev buttons
+    const currentCard = filteredCards.find(c => parseInt(c.dataset.index) === index);
+    const viewIndex = filteredCards.indexOf(currentCard);
 
     const prevDisabled = viewIndex <= 0;
-    const nextDisabled = viewIndex === -1 || viewIndex === allCards.length - 1;
+    const nextDisabled = viewIndex === -1 || viewIndex === filteredCards.length - 1;
 
     const navHTML = `
         <button class="modal-nav-btn" id="prevBtn" ${prevDisabled ? 'disabled' : ''} aria-label="Предыдущий товар">
@@ -85,12 +132,12 @@ function openCategoryModal(index) {
 }
 
 function navigateCategoryModal(direction) {
-    const currentCard = allCards.find(c => parseInt(c.dataset.index) === state.currentProductIndex);
-    const viewIndex = allCards.indexOf(currentCard);
+    const currentCard = filteredCards.find(c => parseInt(c.dataset.index) === state.currentProductIndex);
+    const viewIndex = filteredCards.indexOf(currentCard);
     const newViewIndex = viewIndex + direction;
 
-    if (newViewIndex >= 0 && newViewIndex < allCards.length) {
-        const newGlobalIndex = parseInt(allCards[newViewIndex].dataset.index);
+    if (newViewIndex >= 0 && newViewIndex < filteredCards.length) {
+        const newGlobalIndex = parseInt(filteredCards[newViewIndex].dataset.index);
         state.currentProductIndex = newGlobalIndex;
         openCategoryModal(newGlobalIndex);
     }
@@ -101,6 +148,41 @@ export function initCategoryPage() {
     if (!grid) return;
 
     allCards = Array.from(grid.querySelectorAll('.catalog-card'));
+    filteredCards = [...allCards];
+
+    // Кнопки-свотчи цвета в категории
+    const colorSwatches = document.querySelectorAll('.color-swatch-btn');
+    colorSwatches.forEach(swatch => {
+        swatch.addEventListener('click', () => {
+            colorSwatches.forEach(s => {
+                s.classList.remove('active');
+                s.setAttribute('aria-pressed', 'false');
+            });
+            swatch.classList.add('active');
+            swatch.setAttribute('aria-pressed', 'true');
+            applyCategoryColorFilter(swatch.dataset.color);
+        });
+    });
+
+    // Кнопка сброса цвета в тулбаре
+    const resetColorBtn = document.getElementById('resetColorFilterBtn');
+    if (resetColorBtn) {
+        resetColorBtn.addEventListener('click', () => {
+            const allSwatch = document.querySelector('.color-swatch-btn[data-color="all"]');
+            if (allSwatch) allSwatch.click();
+            else applyCategoryColorFilter('all');
+        });
+    }
+
+    // Кнопка сброса цвета в заглушке
+    const resetBtn = document.getElementById('resetFiltersBtn');
+    if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+            const allSwatch = document.querySelector('.color-swatch-btn[data-color="all"]');
+            if (allSwatch) allSwatch.click();
+            else applyCategoryColorFilter('all');
+        });
+    }
 
     allCards.forEach(card => {
         card.style.cursor = 'pointer';

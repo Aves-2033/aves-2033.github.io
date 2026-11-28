@@ -11,6 +11,19 @@ if (import.meta.env.PROD) {
 const productsPath = path.resolve(process.cwd(), 'src/data/products.json');
 const products = JSON.parse(fs.readFileSync(productsPath, 'utf-8').replace(/^\uFEFF/, ''));
 
+const colorHexMap: Record<string, string> = {
+  'черный': '#1a1a1a',
+  'белый': '#fcfaf5',
+  'красный': '#8f1d2c',
+  'синий': '#1e385c',
+  'зеленый': '#224a35',
+  'золотой': '#c5a059',
+  'розовый': '#d4889c',
+  'фиолетовый': '#58366e',
+  'бежевый': '#cbb396',
+  'серый': '#7a7e85'
+};
+
 const title = "Админ-панель | Прокат от Кет";
 ---
 
@@ -50,15 +63,42 @@ const title = "Админ-панель | Прокат от Кет";
             <option value="visible">Только видимые в каталоге</option>
             <option value="hidden">Только скрытые (в архиве)</option>
           </select>
+          <select id="colorFilter" title="Фильтр по цвету">
+            <option value="all">Все цвета</option>
+            <option value="черный">⚫ Чёрный</option>
+            <option value="белый">⚪ Белый / Айвори</option>
+            <option value="красный">🔴 Красный / Бордо</option>
+            <option value="синий">🔵 Синий / Голубой</option>
+            <option value="зеленый">🟢 Зелёный</option>
+            <option value="золотой">🟡 Золотой / Жёлтый</option>
+            <option value="розовый">🌸 Розовый</option>
+            <option value="фиолетовый">🟣 Фиолетовый</option>
+            <option value="бежевый">🟤 Бежевый</option>
+            <option value="серый">🔘 Серый</option>
+          </select>
           <button id="openAddModalBtn" class="btn-primary" style="margin-top: 10px; width: 100%;">+ Добавить товар</button>
         </div>
         <div class="product-list" id="productList">
           {products.map((p: any) => (
-            <button class={`product-item ${p.hidden ? 'is-hidden' : ''}`} data-id={p.id} data-title={p.title.toLowerCase()} data-category={p.category} data-hidden={p.hidden ? 'true' : 'false'}>
+            <button
+              class={`product-item ${p.hidden ? 'is-hidden' : ''}`}
+              data-id={p.id}
+              data-title={p.title.toLowerCase()}
+              data-category={p.category}
+              data-hidden={p.hidden ? 'true' : 'false'}
+              data-colors={p.colors ? p.colors.join(',') : ''}
+            >
               <div class="p-info">
                 <span class="p-id">#{p.id}</span>
                 <span class="p-title">{p.title}</span>
                 {p.hidden && <span class="p-badge-hidden">СКРЫТ</span>}
+                {p.colors && p.colors.length > 0 && (
+                  <span class="p-colors-dots">
+                    {p.colors.map((c: string) => (
+                      <span class="p-color-dot" style={`background-color: ${colorHexMap[c] || '#ccc'};`} title={c}></span>
+                    ))}
+                  </span>
+                )}
               </div>
               <span class="p-cat-tag">{p.category}</span>
             </button>
@@ -134,6 +174,27 @@ const title = "Админ-панель | Прокат от Кет";
               <div class="form-group">
                 <label>Описание</label>
                 <textarea name="description" id="editDescription" rows="4"></textarea>
+              </div>
+              <div class="form-group">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                  <label style="margin: 0;">Цвета изделия (от 1 до 2 цветов)</label>
+                  <button type="button" id="recalcAiColorBtn" class="btn-ai-detect" title="Заново определить цвет фото через нейросеть">
+                    ⚡ AI-автоопределение
+                  </button>
+                </div>
+                <div class="admin-color-picker" id="editColorsPicker">
+                  <label class="color-check-item"><input type="checkbox" value="черный"> <span class="admin-dot" style="background:#1c1c1c"></span> Чёрный</label>
+                  <label class="color-check-item"><input type="checkbox" value="белый"> <span class="admin-dot" style="background:#f8f8f6;border:1px solid #ccc"></span> Белый</label>
+                  <label class="color-check-item"><input type="checkbox" value="красный"> <span class="admin-dot" style="background:#b31b2c"></span> Красный</label>
+                  <label class="color-check-item"><input type="checkbox" value="синий"> <span class="admin-dot" style="background:#1c3f73"></span> Синий</label>
+                  <label class="color-check-item"><input type="checkbox" value="зеленый"> <span class="admin-dot" style="background:#265839"></span> Зелёный</label>
+                  <label class="color-check-item"><input type="checkbox" value="золотой"> <span class="admin-dot" style="background:#d4af37"></span> Золотой</label>
+                  <label class="color-check-item"><input type="checkbox" value="розовый"> <span class="admin-dot" style="background:#d97d98"></span> Розовый</label>
+                  <label class="color-check-item"><input type="checkbox" value="фиолетовый"> <span class="admin-dot" style="background:#6b3fa0"></span> Фиолетовый</label>
+                  <label class="color-check-item"><input type="checkbox" value="бежевый"> <span class="admin-dot" style="background:#c8ad8d"></span> Бежевый</label>
+                  <label class="color-check-item"><input type="checkbox" value="серый"> <span class="admin-dot" style="background:#8a8d8f"></span> Серый</label>
+                </div>
+                <div id="aiDetectStatus" class="ai-detect-status hidden"></div>
               </div>
               
               <h3>Характеристики (Details)</h3>
@@ -266,6 +327,21 @@ const title = "Админ-панель | Прокат от Кет";
             <label>Описание</label>
             <textarea id="newDescription" name="description" rows="3" placeholder="Краткое описание товара..."></textarea>
           </div>
+          <div class="form-group">
+            <label>Цвета изделия</label>
+            <div class="admin-color-picker" id="newColorsPicker">
+              <label class="color-check-item"><input type="checkbox" value="черный"> <span class="admin-dot" style="background:#1c1c1c"></span> Чёрный</label>
+              <label class="color-check-item"><input type="checkbox" value="белый"> <span class="admin-dot" style="background:#f8f8f6;border:1px solid #ccc"></span> Белый</label>
+              <label class="color-check-item"><input type="checkbox" value="красный"> <span class="admin-dot" style="background:#b31b2c"></span> Красный</label>
+              <label class="color-check-item"><input type="checkbox" value="синий"> <span class="admin-dot" style="background:#1c3f73"></span> Синий</label>
+              <label class="color-check-item"><input type="checkbox" value="зеленый"> <span class="admin-dot" style="background:#265839"></span> Зелёный</label>
+              <label class="color-check-item"><input type="checkbox" value="золотой"> <span class="admin-dot" style="background:#d4af37"></span> Золотой</label>
+              <label class="color-check-item"><input type="checkbox" value="розовый"> <span class="admin-dot" style="background:#d97d98"></span> Розовый</label>
+              <label class="color-check-item"><input type="checkbox" value="фиолетовый"> <span class="admin-dot" style="background:#6b3fa0"></span> Фиолетовый</label>
+              <label class="color-check-item"><input type="checkbox" value="бежевый"> <span class="admin-dot" style="background:#c8ad8d"></span> Бежевый</label>
+              <label class="color-check-item"><input type="checkbox" value="серый"> <span class="admin-dot" style="background:#8a8d8f"></span> Серый</label>
+            </div>
+          </div>
 
           <div class="form-group">
             <label>Фотографии товара (необязательно, можно выбрать сразу несколько)</label>
@@ -328,6 +404,80 @@ const title = "Админ-панель | Прокат от Кет";
       grid-template-columns: 350px 1fr;
       gap: 30px;
       align-items: start;
+    }
+    .admin-color-picker {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .color-check-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      background: #fdfaf6;
+      border: 1px solid #e0d5c5;
+      padding: 5px 10px;
+      border-radius: 20px;
+      user-select: none;
+      transition: all 0.2s;
+    }
+    .color-check-item:hover {
+      border-color: #b39162;
+    }
+    .color-check-item input[type="checkbox"] {
+      width: auto;
+      margin: 0;
+      cursor: pointer;
+    }
+    .admin-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .btn-ai-detect {
+      background: rgba(197, 160, 89, 0.15);
+      border: 1px solid #c5a059;
+      color: #7d6537;
+      padding: 3px 10px;
+      border-radius: 14px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.2s;
+    }
+    .btn-ai-detect:hover {
+      background: #c5a059;
+      color: #fff;
+    }
+    .ai-detect-status {
+      font-size: 0.82rem;
+      color: #2e4634;
+      margin-top: 6px;
+      font-weight: 500;
+    }
+    .ai-detect-status.error {
+      color: #c92a2a;
+    }
+    .p-colors-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+    .p-color-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+      box-shadow: 0 0 1px rgba(0,0,0,0.5);
     }
     
     /* Sidebar */
@@ -1025,6 +1175,8 @@ const title = "Админ-панель | Прокат от Кет";
         const query = searchInput.value.toLowerCase();
         const category = categoryFilter.value;
         const visibility = visibilityFilter ? visibilityFilter.value : 'all';
+        const colorFilter = document.getElementById('colorFilter');
+        const color = colorFilter ? colorFilter.value : 'all';
         
         productItems.forEach(item => {
           const titleMatch = item.dataset.title.includes(query) || item.dataset.id.includes(query);
@@ -1034,13 +1186,18 @@ const title = "Админ-панель | Прокат от Кет";
             (visibility === 'hidden' && isItemHidden) ||
             (visibility === 'visible' && !isItemHidden);
           
-          item.style.display = (titleMatch && categoryMatch && visibilityMatch) ? 'flex' : 'none';
+          const itemColors = (item.dataset.colors || '').split(',').filter(Boolean);
+          const colorMatch = color === 'all' || itemColors.includes(color);
+          
+          item.style.display = (titleMatch && categoryMatch && visibilityMatch && colorMatch) ? 'flex' : 'none';
         });
       }
 
       searchInput.addEventListener('input', filterProducts);
       categoryFilter.addEventListener('change', filterProducts);
       if (visibilityFilter) visibilityFilter.addEventListener('change', filterProducts);
+      const colorFilterEl = document.getElementById('colorFilter');
+      if (colorFilterEl) colorFilterEl.addEventListener('change', filterProducts);
 
       const editHidden = document.getElementById('editHidden');
       if (editHidden) {
@@ -1212,7 +1369,65 @@ const title = "Админ-панель | Прокат от Кет";
           document.getElementById(btn.dataset.tab + 'Tab').classList.add('active');
         });
       });
+
+      // AI-переопределение цвета для текущего товара
+      const recalcBtn = document.getElementById('recalcAiColorBtn');
+      const aiStatus = document.getElementById('aiDetectStatus');
+      if (recalcBtn) {
+        recalcBtn.addEventListener('click', async () => {
+          if (!currentProductId) return;
+          const origText = recalcBtn.textContent;
+          try {
+            recalcBtn.disabled = true;
+            recalcBtn.textContent = '⏳ AI анализ...';
+            if (aiStatus) {
+              aiStatus.className = 'ai-detect-status';
+              aiStatus.textContent = 'Нейросеть анализирует фото товара...';
+            }
+
+            const res = await fetch('/api/admin/products', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ action: 'detectColor', productId: currentProductId })
+            });
+
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.error || 'Ошибка распознавания');
+
+            const detected = Array.isArray(data.colors) ? data.colors : [];
+            document.querySelectorAll('#editColorsPicker input[type="checkbox"]').forEach(cb => {
+              cb.checked = detected.includes(cb.value);
+            });
+
+            if (aiStatus) {
+              aiStatus.className = 'ai-detect-status';
+              aiStatus.textContent = `✓ Определено: ${detected.join(', ') || 'нет совпадений'}. Нажмите «Сохранить изменения».`;
+            }
+          } catch (err) {
+            if (aiStatus) {
+              aiStatus.className = 'ai-detect-status error';
+              aiStatus.textContent = `Ошибка: ${err.message}`;
+            }
+          } finally {
+            recalcBtn.disabled = false;
+            recalcBtn.textContent = origText;
+          }
+        });
+      }
     }
+
+    const COLOR_HEX_MAP = {
+      'черный': '#1a1a1a',
+      'белый': '#fcfaf5',
+      'красный': '#8f1d2c',
+      'синий': '#1e385c',
+      'зеленый': '#224a35',
+      'золотой': '#c5a059',
+      'розовый': '#d4889c',
+      'фиолетовый': '#58366e',
+      'бежевый': '#cbb396',
+      'серый': '#7a7e85'
+    };
 
     function updateSidebarItem(id, data) {
       const sidebarItem = document.querySelector(`.product-item[data-id="${id}"]`);
@@ -1227,6 +1442,22 @@ const title = "Админ-панель | Прокат от Кет";
         sidebarItem.dataset.category = data.category;
         const catEl = sidebarItem.querySelector('.p-cat-tag');
         if (catEl) catEl.textContent = data.category;
+      }
+      if (data.colors !== undefined) {
+        const colorsArr = Array.isArray(data.colors) ? data.colors : [];
+        sidebarItem.dataset.colors = colorsArr.join(',');
+        const infoEl = sidebarItem.querySelector('.p-info');
+        if (infoEl) {
+          let dotsEl = infoEl.querySelector('.p-colors-dots');
+          if (!dotsEl && colorsArr.length > 0) {
+            dotsEl = document.createElement('span');
+            dotsEl.className = 'p-colors-dots';
+            infoEl.appendChild(dotsEl);
+          }
+          if (dotsEl) {
+            dotsEl.innerHTML = colorsArr.map(c => `<span class="p-color-dot" style="background-color: ${COLOR_HEX_MAP[c] || '#ccc'};" title="${c}"></span>`).join('');
+          }
+        }
       }
       if (data.hidden !== undefined) {
         const isHidden = Boolean(data.hidden);
@@ -1359,6 +1590,17 @@ const title = "Админ-панель | Прокат от Кет";
       document.getElementById('editPrice').value = product.price;
       document.getElementById('editCategory').value = product.category;
       document.getElementById('editDescription').value = product.description || '';
+
+      const aiStatus = document.getElementById('aiDetectStatus');
+      if (aiStatus) {
+        aiStatus.textContent = '';
+        aiStatus.className = 'ai-detect-status hidden';
+      }
+
+      const productColors = Array.isArray(product.colors) ? product.colors : [];
+      document.querySelectorAll('#editColorsPicker input[type="checkbox"]').forEach(cb => {
+        cb.checked = productColors.includes(cb.value);
+      });
 
       const isHidden = Boolean(product.hidden);
       const editHidden = document.getElementById('editHidden');
@@ -1577,12 +1819,14 @@ const title = "Админ-панель | Прокат от Кет";
       });
 
       const isHidden = document.getElementById('editHidden') ? document.getElementById('editHidden').checked : false;
+      const selectedColors = Array.from(document.querySelectorAll('#editColorsPicker input[type="checkbox"]:checked')).map(cb => cb.value);
 
       const metadata = {
         title: document.getElementById('editTitle').value,
         price: parseInt(document.getElementById('editPrice').value) || 0,
         category: document.getElementById('editCategory').value,
         description: document.getElementById('editDescription').value,
+        colors: selectedColors,
         hidden: isHidden,
         details: details
       };
@@ -1751,6 +1995,7 @@ const title = "Админ-панель | Прокат от Кет";
       
       const newHiddenInput = document.getElementById('newHidden');
       const isHidden = newHiddenInput ? newHiddenInput.checked : false;
+      const newColors = Array.from(document.querySelectorAll('#newColorsPicker input[type="checkbox"]:checked')).map(cb => cb.value);
 
       const payload = {
         action: 'createProduct',
@@ -1758,6 +2003,7 @@ const title = "Админ-панель | Прокат от Кет";
         price: parseInt(document.getElementById('newPrice').value) || 0,
         category: document.getElementById('newCategory').value,
         description: document.getElementById('newDescription').value.trim(),
+        colors: newColors,
         hidden: isHidden,
         details: {}
       };

@@ -29,6 +29,19 @@ const categories = [
   { slug: 'headwear', label: 'Головные Уборы' }
 ];
 
+const colorPalette = [
+  { id: 'черный', label: 'Чёрный', hex: '#1c1c1c' },
+  { id: 'белый', label: 'Белый / Айвори', hex: '#f8f8f6', border: '#d5cbb8' },
+  { id: 'красный', label: 'Красный', hex: '#b31b2c' },
+  { id: 'синий', label: 'Синий', hex: '#1c3f73' },
+  { id: 'зеленый', label: 'Зелёный', hex: '#265839' },
+  { id: 'золотой', label: 'Золотой', hex: '#d4af37' },
+  { id: 'розовый', label: 'Розовый', hex: '#d97d98' },
+  { id: 'фиолетовый', label: 'Фиолетовый', hex: '#6b3fa0' },
+  { id: 'бежевый', label: 'Бежевый', hex: '#c8ad8d' },
+  { id: 'серый', label: 'Серый', hex: '#8a8d8f' },
+];
+
 // Schema: BreadcrumbList
 const breadcrumbSchema = {
   "@context": "https://schema.org",
@@ -39,7 +52,33 @@ const breadcrumbSchema = {
   ]
 };
 
+const COLOR_SORT_ORDER = [
+  'черный',
+  'белый',
+  'красный',
+  'синий',
+  'зеленый',
+  'золотой',
+  'розовый',
+  'фиолетовый',
+  'бежевый',
+  'серый'
+];
+
 const sortedProducts = [...visibleProducts].sort((a: any, b: any) => {
+  const colorA = a.colors?.[0] || '';
+  const colorB = b.colors?.[0] || '';
+
+  const indexA = COLOR_SORT_ORDER.indexOf(colorA);
+  const indexB = COLOR_SORT_ORDER.indexOf(colorB);
+
+  const orderA = indexA === -1 ? 999 : indexA;
+  const orderB = indexB === -1 ? 999 : indexB;
+
+  if (orderA !== orderB) {
+    return orderA - orderB;
+  }
+
   const timeA = a.updatedAt ? new Date(a.updatedAt).getTime() : 0;
   const timeB = b.updatedAt ? new Date(b.updatedAt).getTime() : 0;
   return timeB - timeA;
@@ -109,6 +148,48 @@ const combinedSchema = [breadcrumbSchema, itemListSchema];
   <section class="section catalog-section">
     <div class="container">
       <h2 class="visually-hidden">Наш ассортимент</h2>
+
+      <!-- Центрированный тулбар фильтрации по цвету (временно скрыт по запросу) -->
+      <div class="catalog-toolbar" style="display: none;">
+        <div class="catalog-toolbar-inner">
+          <span class="toolbar-label">Цвет:</span>
+
+          <div class="color-swatches-strip" role="group" aria-label="Фильтр нарядов по цвету">
+            <button class="color-swatch-btn active" data-color="all" data-label="Все наряды" title="Все цвета" aria-pressed="true">
+              <span class="swatch-all-text">Все</span>
+            </button>
+            {colorPalette.map(c => (
+              <button
+                class="color-swatch-btn"
+                data-color={c.id}
+                data-label={c.label}
+                title={c.label}
+                aria-label={c.label}
+                aria-pressed="false"
+              >
+                <span class="swatch-circle" style={`background-color: ${c.hex}; ${c.border ? `border: 1px solid ${c.border};` : ''}`}></span>
+              </button>
+            ))}
+          </div>
+
+          <div class="toolbar-status">
+            <span class="toolbar-current-color" id="activeColorName" style="display: none;"></span>
+            <span class="toolbar-count" id="colorFilterCounter"></span>
+            <button class="btn-clear-color" id="resetColorFilterBtn" title="Сбросить цвет" aria-label="Сбросить цвет" style="display: none;">
+              <svg width="9" height="9" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M1 1l12 12M13 1L1 13"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Сообщение, если по фильтру ничего не найдено -->
+      <div class="catalog-empty-state" id="catalogEmptyMsg" style="display: none;">
+        <p>По выбранному цвету в этой категории нарядов не найдено.</p>
+        <button class="btn btn-outline" id="resetFiltersBtn">Сбросить цвет</button>
+      </div>
+
       <div class="catalog-grid" id="catalogGrid" role="list" aria-label="Каталог платьев">
         {sortedProducts.map((product: any) => {
           const realIndex = products.findIndex(p => p.id === product.id);
@@ -122,6 +203,7 @@ const combinedSchema = [breadcrumbSchema, itemListSchema];
               id={product.id}
               slug={product.slug}
               description={product.description}
+              colors={product.colors}
             />
           );
         })}

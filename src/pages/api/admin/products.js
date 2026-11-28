@@ -1,4 +1,5 @@
 export const prerender = false;
+import 'dotenv/config';
 import { writeFileSync, readFileSync, existsSync, unlinkSync } from 'fs';
 import { join } from 'path';
 import { fileURLToPath } from 'url';
@@ -99,6 +100,7 @@ export async function POST({ request }) {
             }
 
             const isHidden = Boolean(payload.hidden);
+            const colors = Array.isArray(payload.colors) ? payload.colors : [];
             const now = new Date().toISOString();
             const newProduct = {
                 id: newId,
@@ -108,6 +110,7 @@ export async function POST({ request }) {
                 images: [],
                 description,
                 details,
+                colors,
                 slug: finalSlug,
                 hidden: isHidden,
                 createdAt: now,
@@ -175,13 +178,69 @@ export async function POST({ request }) {
             if (metadata && 'hidden' in metadata) {
                 metadata.hidden = Boolean(metadata.hidden);
             }
+            const current = products[productIndex];
+            const isOnlyColorChange = metadata && Object.keys(metadata).every(key => {
+                if (key === 'colors') return true;
+                if (key === 'hidden') return Boolean(current.hidden) === Boolean(metadata.hidden);
+                return JSON.stringify(current[key]) === JSON.stringify(metadata[key]);
+            });
+
             products[productIndex] = {
                 ...products[productIndex],
                 ...metadata,
-                updatedAt: new Date().toISOString()
+                updatedAt: isOnlyColorChange ? (current.updatedAt || undefined) : new Date().toISOString()
             };
+            if (!products[productIndex].updatedAt) {
+                delete products[productIndex].updatedAt;
+            }
             syncJson(products);
             return new Response(JSON.stringify({ success: true, product: products[productIndex] }));
+        }
+
+        if (action === 'detectColor') {
+            const product = products[productIndex];
+            const img = product?.images?.[0] || product?.image;
+            if (!img) return new Response(JSON.stringify({ error: 'У товара нет фотографий' }), { status: 400 });
+
+            const apiKey = import.meta.env.GEMINI_API_KEY || process.env.GEMINI_API_KEY;
+            if (!apiKey) return new Response(JSON.stringify({ error: 'GEMINI_API_KEY не настроен в .env' }), { status: 500 });
+
+            const thumbUrl = img.includes('/upload/') ? img.replace('/upload/', '/upload/f_jpg,w_400,q_75/') : img;
+            const imgRes = await fetch(thumbUrl);
+            const imgBuf = await imgRes.arrayBuffer();
+            const b64 = Buffer.from(imgBuf).toString('base64');
+
+            const COLOR_PALETTE = ['черный', 'белый', 'красный', 'синий', 'зеленый', 'золотой', 'розовый', 'фиолетовый', 'бежевый', 'серый'];
+            const prompt = `Ты — эксперт по историческим костюмам и одежде.
+Товар: "${product.title}" (категория: ${product.category}).
+Определи 1 или 2 доминирующих цвета САМОГО ИЗДЕЛИЯ строго из списка: ${COLOR_PALETTE.join(', ')}.
+Игнорируй фон студии, пол, стены, лицо модели.
+Верни только валидный JSON-массив строк, например: ["синий", "золотой"].`;
+
+            let aiRes = null;
+            const models = ['gemini-3.1-flash-lite', 'gemini-3.5-flash-lite', 'gemini-3-flash-preview'];
+            for (const m of models) {
+                try {
+                    aiRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${apiKey}`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            contents: [{ parts: [{ text: prompt }, { inlineData: { mimeType: 'image/jpeg', data: b64 } }] }],
+                            generationConfig: { responseMimeType: 'application/json', temperature: 0.1 }
+                        })
+                    });
+                    if (aiRes.ok) break;
+                } catch (e) {
+                    // try next model
+                }
+            }
+
+            if (!aiRes || !aiRes.ok) throw new Error(`Gemini error: ${aiRes ? aiRes.status : 'timeout'}`);
+            const aiData = await aiRes.json();
+            const text = aiData.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || '[]';
+            const detected = JSON.parse(text).filter(c => COLOR_PALETTE.includes(c.toLowerCase()));
+
+            return new Response(JSON.stringify({ success: true, colors: detected }));
         }
 
         return new Response(JSON.stringify({ error: 'Unknown action' }), { status: 400 });
