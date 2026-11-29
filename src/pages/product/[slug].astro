@@ -42,7 +42,12 @@ const images = product.images && Array.isArray(product.images)
     ? product.images
     : [product.image];
 
-const ogImage = images[0] ? images[0].replace('/upload/', '/upload/f_auto,q_auto,w_1200/') : '';
+const ogImage = images[0]
+  ? images[0].replace('/upload/', '/upload/f_jpg,q_85,w_1200,h_630,c_pad,b_rgb:faf7f2/')
+  : '';
+const ogTitle = `${product.title} — ${formattedPrice}`;
+const sizeText = product.details?.['Размер'] ? `Размер: ${product.details['Размер']}. ` : '';
+const ogDescription = `${sizeText}${product.description || `Аренда и прокат ${product.title} в Москве — Прокат от Кет.`}`;
 const itemCondition = ['vintage', 'medieval'].includes(product.category) 
     ? "https://schema.org/UsedCondition" 
     : "https://schema.org/NewCondition";
@@ -90,7 +95,8 @@ const combinedSchema = [breadcrumbSchema, productSchema];
   title={`Аренда: ${product.title} — Прокат платьев от Кет`}
   description={product.description || `Аренда и прокат ${product.title} в Москве. Посмотрите наш каталог из более 400 образов в Прокате от Кет.`}
   canonicalUrl={`https://ketrent.ru/product/${product.slug}`}
-  ogTitle={product.title}
+  ogTitle={ogTitle}
+  ogDescription={ogDescription}
   ogImage={ogImage}
   schemaJson={combinedSchema}
 >
