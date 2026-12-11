@@ -159,15 +159,31 @@ const faqSchema = {
           </p>
         </div>
         <div class="about-decorative-box">
-          <img
-            src="/img/img1.jpg"
-            alt="Процесс создания исторического платья"
+          <video
+            id="aboutNewYearVideo"
             class="about-image"
-            loading="lazy"
-            decoding="async"
-            width="600"
-            height="800"
-          />
+            src="/videos/newyear.mp4"
+            poster="/videos/newyear-poster.webp"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            aria-label="Новогодние исторические образы и бальные платья"
+          ></video>
+          <button
+            type="button"
+            id="aboutVideoSoundBtn"
+            class="about-video-sound-btn"
+            aria-label="Включить звук"
+            title="Включить звук"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <line x1="23" y1="9" x2="17" y2="15"></line>
+              <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+          </button>
         </div>
       </div>
     </div>
@@ -295,6 +311,13 @@ const faqSchema = {
 
   <Footer />
 
+  <div id="aboutVideoModal" class="about-video-modal" role="dialog" aria-modal="true" aria-label="Просмотр видео">
+    <div class="about-video-modal-content">
+      <button type="button" id="aboutVideoModalClose" class="about-video-modal-close" aria-label="Закрыть">&times;</button>
+      <video id="aboutModalVideoPlayer" controls playsinline preload="none"></video>
+    </div>
+  </div>
+
   <Fragment slot="scripts">
     <script is:inline define:vars={{ previewProducts, allEligibleProducts }}>
       window.__previewProducts = previewProducts;
@@ -305,6 +328,53 @@ const faqSchema = {
       import '../scripts/mobile-nav.js';
       import '../scripts/index-preview.js';
       import '../scripts/parallax.js';
+
+      const videoEl = document.getElementById('aboutNewYearVideo') as HTMLVideoElement | null;
+      const soundBtn = document.getElementById('aboutVideoSoundBtn');
+      if (videoEl && soundBtn) {
+        const iconMuted = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>';
+        const iconUnmuted = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>';
+        soundBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          videoEl.muted = !videoEl.muted;
+          soundBtn.innerHTML = videoEl.muted ? iconMuted : iconUnmuted;
+          soundBtn.setAttribute('aria-label', videoEl.muted ? 'Включить звук' : 'Выключить звук');
+          soundBtn.title = videoEl.muted ? 'Включить звук' : 'Выключить звук';
+        });
+
+        const videoModal = document.getElementById('aboutVideoModal');
+        const modalPlayer = document.getElementById('aboutModalVideoPlayer') as HTMLVideoElement | null;
+        const modalClose = document.getElementById('aboutVideoModalClose');
+
+        const closeVideoModal = () => {
+          if (!videoModal || !modalPlayer) return;
+          videoModal.classList.remove('open');
+          modalPlayer.pause();
+          document.body.style.overflow = '';
+        };
+
+        videoEl.addEventListener('click', () => {
+          if (!videoModal || !modalPlayer) return;
+          if (!modalPlayer.src) {
+            modalPlayer.src = videoEl.currentSrc || '/videos/newyear.mp4';
+          }
+          modalPlayer.currentTime = videoEl.currentTime;
+          modalPlayer.muted = false;
+          videoModal.classList.add('open');
+          document.body.style.overflow = 'hidden';
+          modalPlayer.play().catch(() => {});
+        });
+
+        modalClose?.addEventListener('click', closeVideoModal);
+        videoModal?.addEventListener('click', (e) => {
+          if (e.target === videoModal) closeVideoModal();
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && videoModal?.classList.contains('open')) {
+            closeVideoModal();
+          }
+        });
+      }
     </script>
   </Fragment>
 </BaseLayout>
