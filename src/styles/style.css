@@ -515,7 +515,7 @@ img {
 }
 
 .about-decorative-box {
-  height: 350px;
+  height: 520px;
   background-color: var(--bg-color);
   display: flex;
   align-items: center;
@@ -1127,7 +1127,7 @@ img {
 
   /* About decorative box */
   .about-decorative-box {
-    height: 250px;
+    height: 400px;
   }
 
   /* Container padding */
