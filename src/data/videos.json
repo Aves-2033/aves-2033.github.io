@@ -95,7 +95,7 @@
     "categorySlug": "ball",
     "categoryLabel": "Бальные платья",
     "description": "Праздничная коллекция для новогодних балов и зимних фотосессий: утонченный ампир у рождественской ели, благородный кринолин с меховой накидкой и веером.",
-    "videoUrl": "/videos/newyear.mp4",
+    "videoUrl": "https://res.cloudinary.com/dfphvshby/video/upload/f_mp4,q_auto/v1797410056/aves-web/videos/newyear.mp4",
     "posterUrl": "/videos/newyear-poster.webp",
     "duration": "0:48",
     "hidden": true
