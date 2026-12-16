@@ -5,7 +5,7 @@
     "categorySlug": "ball",
     "categoryLabel": "Бальные платья",
     "description": "Пышные кринолины, утонченные корсеты, струящиеся ткани и исторический силуэт в движении.",
-    "videoUrl": "/videos/ball.mp4",
+    "videoUrl": "https://res.cloudinary.com/dfphvshby/video/upload/f_mp4,q_auto/v1797410432/aves-web/videos/ball.mp4",
     "posterUrl": "/videos/ball-poster.webp",
     "duration": "0:56"
   },
@@ -15,7 +15,7 @@
     "categorySlug": "ball",
     "categoryLabel": "Бальные платья",
     "description": "Бальные платья (линейка кринолинов XIX века): коллекция благородных атласных нарядов с кружевной отделкой и изящными веерами для балов.",
-    "videoUrl": "/videos/ball-2.mp4",
+    "videoUrl": "https://res.cloudinary.com/dfphvshby/video/upload/f_mp4,q_auto/v1797410440/aves-web/videos/ball-2.mp4",
     "posterUrl": "/videos/ball-2-poster.webp",
     "duration": "0:54"
   },
@@ -25,7 +25,7 @@
     "categorySlug": "ball",
     "categoryLabel": "Бальные платья",
     "description": "Новая линейка платьев эпохи ампир: коллекция из 4 исторических нарядов утонченного силуэта с золотым декором и аксессуарами.",
-    "videoUrl": "/videos/ball-3.mp4",
+    "videoUrl": "https://res.cloudinary.com/dfphvshby/video/upload/f_mp4,q_auto/v1797410447/aves-web/videos/ball-3.mp4",
     "posterUrl": "/videos/ball-3-poster.webp",
     "duration": "0:41"
   },
@@ -35,7 +35,7 @@
     "categorySlug": "ball",
     "categoryLabel": "Бальные платья",
     "description": "Бальные платья (линейка кринолинов XIX века): коллекция нежных романтических образов с кружевными деталями, пышными кринолинами и жемчужными украшениями.",
-    "videoUrl": "/videos/ball-4.mp4",
+    "videoUrl": "https://res.cloudinary.com/dfphvshby/video/upload/f_mp4,q_auto/v1797410461/aves-web/videos/ball-4.mp4",
     "posterUrl": "/videos/ball-4-poster.webp",
     "duration": "1:00"
   },
@@ -45,7 +45,7 @@
     "categorySlug": "ball",
     "categoryLabel": "Бальные платья",
     "description": "Бальные платья (линейка кринолинов XIX века): обзор гардеробной костюмерной, палитра шелка, тафты и винтажного кружева.",
-    "videoUrl": "/videos/ball-5.mp4",
+    "videoUrl": "https://res.cloudinary.com/dfphvshby/video/upload/f_mp4,q_auto/v1797410479/aves-web/videos/ball-5.mp4",
     "posterUrl": "/videos/ball-5-poster.webp",
     "duration": "0:52"
   },
@@ -55,7 +55,7 @@
     "categorySlug": "ball",
     "categoryLabel": "Бальные платья",
     "description": "Бальные платья (линейка кринолинов XIX века): пышные кринолины в пудрово-розовых и кремовых тонах с художественными веерами ручной работы.",
-    "videoUrl": "/videos/ball-6.mp4",
+    "videoUrl": "https://res.cloudinary.com/dfphvshby/video/upload/f_mp4,q_auto/v1797410494/aves-web/videos/ball-6.mp4",
     "posterUrl": "/videos/ball-6-poster.webp",
     "duration": "0:56"
   },
@@ -65,7 +65,7 @@
     "categorySlug": "ball",
     "categoryLabel": "Бальные платья",
     "description": "Эпоха рококо XVIII века: коллекция королевских платьев из серебристо-шалфейного жаккарда со шлейфами, роскошными меховыми горжетками и муфтами.",
-    "videoUrl": "/videos/ball-7.mp4",
+    "videoUrl": "https://res.cloudinary.com/dfphvshby/video/upload/f_mp4,q_auto/v1797410507/aves-web/videos/ball-7.mp4",
     "posterUrl": "/videos/ball-7-poster.webp",
     "duration": "0:50"
   },
@@ -75,7 +75,7 @@
     "categorySlug": "ball",
     "categoryLabel": "Бальные платья",
     "description": "Белоснежное бальное платье с золотым кружевным корсажем, пышным кринолином, шелковыми перчатками и колье в парадном дворцовом зале.",
-    "videoUrl": "/videos/ball-8.mp4",
+    "videoUrl": "https://res.cloudinary.com/dfphvshby/video/upload/f_mp4,q_auto/v1797410514/aves-web/videos/ball-8.mp4",
     "posterUrl": "/videos/ball-8-poster.webp",
     "duration": "0:27"
   },
@@ -85,7 +85,7 @@
     "categorySlug": "ball",
     "categoryLabel": "Бальные платья",
     "description": "Благородный сапфировый бархат, открытые плечи, жемчужное колье и изящный веер в вечерних огнях исторического центра.",
-    "videoUrl": "/videos/ball-9.mp4",
+    "videoUrl": "https://res.cloudinary.com/dfphvshby/video/upload/f_mp4,q_auto/v1797410523/aves-web/videos/ball-9.mp4",
     "posterUrl": "/videos/ball-9-poster.webp",
     "duration": "0:30"
   },
@@ -106,7 +106,7 @@
     "categorySlug": "vintage",
     "categoryLabel": "Винтаж",
     "description": "Элегантный ретро-стиль, фактура кружева и романтическое настроение эпохи модерна и винтажа.",
-    "videoUrl": "/videos/vintage.mp4",
+    "videoUrl": "https://res.cloudinary.com/dfphvshby/video/upload/f_mp4,q_auto/v1797410537/aves-web/videos/vintage.mp4",
     "posterUrl": "/videos/vintage-poster.webp",
     "duration": "1:02"
   },
@@ -116,7 +116,7 @@
     "categorySlug": "kimono",
     "categoryLabel": "Кимоно",
     "description": "Японские кимоно — аутентичная линейка для мужчин: традиционный крой, шелковые пояса оби и строгие мотивы шелка.",
-    "videoUrl": "/videos/kimono.mp4",
+    "videoUrl": "https://res.cloudinary.com/dfphvshby/video/upload/f_mp4,q_auto/v1797410544/aves-web/videos/kimono.mp4",
     "posterUrl": "/videos/kimono-poster.webp",
     "duration": "0:35"
   },
@@ -126,7 +126,7 @@
     "categorySlug": "kimono",
     "categoryLabel": "Кимоно",
     "description": "Японские кимоно (линейка для мужчин): аутентичные мужские образы, традиционный крой, шелковые пояса оби и классические аксессуары.",
-    "videoUrl": "/videos/kimono-2.mp4",
+    "videoUrl": "https://res.cloudinary.com/dfphvshby/video/upload/f_mp4,q_auto/v1797410553/aves-web/videos/kimono-2.mp4",
     "posterUrl": "/videos/kimono-2-poster.webp",
     "duration": "0:31"
   },
@@ -136,7 +136,7 @@
     "categorySlug": "ethnic-costumes",
     "categoryLabel": "Этнические Костюмы",
     "description": "Костюмы для восточных танцев: сияющий белоснежный наряд с ручной вышивкой кристаллами, золотыми подвесками, монистами и струящейся легкой юбкой.",
-    "videoUrl": "/videos/ethnic-1.mp4",
+    "videoUrl": "https://res.cloudinary.com/dfphvshby/video/upload/f_mp4,q_auto/v1797410562/aves-web/videos/ethnic-1.mp4",
     "posterUrl": "/videos/ethnic-1-poster.webp",
     "duration": "0:24"
   },
@@ -146,7 +146,7 @@
     "categorySlug": "ethnic-costumes",
     "categoryLabel": "Этнические Костюмы",
     "description": "Разнообразие индийских костюмов: богатая коллекция праздничных нарядов с чеканными поясами, диадемами, украшениями и шелком в движении танца.",
-    "videoUrl": "/videos/ethnic-2.mp4",
+    "videoUrl": "https://res.cloudinary.com/dfphvshby/video/upload/f_mp4,q_auto/v1797410576/aves-web/videos/ethnic-2.mp4",
     "posterUrl": "/videos/ethnic-2-poster.webp",
     "duration": "0:46"
   },
@@ -156,7 +156,7 @@
     "categorySlug": "ethnic-costumes",
     "categoryLabel": "Этнические Костюмы",
     "description": "Коллекция индийских костюмов: традиционные праздничные сари с золотыми пейсли, национальные украшения нат и восточные аксессуары.",
-    "videoUrl": "/videos/ethnic-3.mp4",
+    "videoUrl": "https://res.cloudinary.com/dfphvshby/video/upload/f_mp4,q_auto/v1797410584/aves-web/videos/ethnic-3.mp4",
     "posterUrl": "/videos/ethnic-3-poster.webp",
     "duration": "0:19"
   },
@@ -166,7 +166,7 @@
     "categorySlug": "ethnic-costumes",
     "categoryLabel": "Этнические Костюмы",
     "description": "Атмосферный восточный образ воительницы Мулан: алый кафтан, стилизованные чешуйчатые доспехи и верный вороной конь на природе.",
-    "videoUrl": "/videos/mulan.mp4",
+    "videoUrl": "https://res.cloudinary.com/dfphvshby/video/upload/f_mp4,q_auto/v1797410594/aves-web/videos/mulan.mp4",
     "posterUrl": "/videos/mulan-poster.webp",
     "duration": "0:28"
   },
@@ -176,7 +176,7 @@
     "categorySlug": "ethnic-costumes",
     "categoryLabel": "Этнические Костюмы",
     "description": "Традиционный алый наряд с золотой каймой, звенящие браслеты хатпхул, ожерелья и пластика классического индийского танца.",
-    "videoUrl": "/videos/ethnic-4.mp4",
+    "videoUrl": "https://res.cloudinary.com/dfphvshby/video/upload/f_mp4,q_auto/v1797410607/aves-web/videos/ethnic-4.mp4",
     "posterUrl": "/videos/ethnic-4-poster.webp",
     "duration": "0:58"
   },
@@ -186,7 +186,7 @@
     "categorySlug": "ethnic-costumes",
     "categoryLabel": "Этнические Костюмы",
     "description": "Коллекция аутентичных индийских сари: глубокий черный шифон с богатой золотой вышивкой, традиционный нат и массивные украшения.",
-    "videoUrl": "/videos/ethnic-5.mp4",
+    "videoUrl": "https://res.cloudinary.com/dfphvshby/video/upload/f_mp4,q_auto/v1797410613/aves-web/videos/ethnic-5.mp4",
     "posterUrl": "/videos/ethnic-5-poster.webp",
     "duration": "0:28"
   },
@@ -196,7 +196,7 @@
     "categorySlug": "furs",
     "categoryLabel": "Мех и накидки",
     "description": "Винтажные шубы, горжетки и меховые палантины — тепло, мягкость и кинематографичный шик.",
-    "videoUrl": "/videos/furs.mp4",
+    "videoUrl": "https://res.cloudinary.com/dfphvshby/video/upload/f_mp4,q_auto/v1797410629/aves-web/videos/furs.mp4",
     "posterUrl": "/videos/furs-poster.webp",
     "duration": "0:58"
   },
@@ -206,7 +206,7 @@
     "categorySlug": "furs",
     "categoryLabel": "Мех и накидки",
     "description": "Вечерний кинематографичный шик: струящийся изумрудный атлас с открытой спиной в дуэте с роскошной белой меховой горжеткой.",
-    "videoUrl": "/videos/furs-2.mp4",
+    "videoUrl": "https://res.cloudinary.com/dfphvshby/video/upload/f_mp4,q_auto/v1797410637/aves-web/videos/furs-2.mp4",
     "posterUrl": "/videos/furs-2-poster.webp",
     "duration": "0:28"
   },
@@ -216,7 +216,7 @@
     "categorySlug": "medieval",
     "categoryLabel": "Средневековье",
     "description": "Тяжелый бархат, готические рукава и сказочная атмосфера для тематических фотосессий и балов.",
-    "videoUrl": "/videos/medieval.mp4",
+    "videoUrl": "https://res.cloudinary.com/dfphvshby/video/upload/f_mp4,q_auto/v1797410644/aves-web/videos/medieval.mp4",
     "posterUrl": "/videos/medieval-poster.webp",
     "duration": "0:36"
   },
@@ -226,7 +226,7 @@
     "categorySlug": "medieval",
     "categoryLabel": "Средневековье",
     "description": "Роскошное историческое платье в духе Миледи де Винтер: глубокий бордовый жаккард с золотым узором и рукавами-крыльями в зимнем пейзаже.",
-    "videoUrl": "/videos/medieval-2.mp4",
+    "videoUrl": "https://res.cloudinary.com/dfphvshby/video/upload/f_mp4,q_auto/v1797410647/aves-web/videos/medieval-2.mp4",
     "posterUrl": "/videos/medieval-2-poster.webp",
     "duration": "0:24"
   }

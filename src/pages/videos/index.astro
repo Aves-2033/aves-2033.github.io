@@ -27,8 +27,8 @@ const pageSchema = {
         "position": i + 1,
         "name": v.title,
         "description": v.description,
-        "thumbnailUrl": `https://ketrent.ru${v.posterUrl}`,
-        "contentUrl": `https://ketrent.ru${v.videoUrl}`,
+        "thumbnailUrl": v.posterUrl.startsWith('http') ? v.posterUrl : `https://ketrent.ru${v.posterUrl}`,
+        "contentUrl": v.videoUrl.startsWith('http') ? v.videoUrl : `https://ketrent.ru${v.videoUrl}`,
         "uploadDate": "2026-10-18T00:00:00+03:00"
       }))
     }
