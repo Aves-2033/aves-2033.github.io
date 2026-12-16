@@ -26,7 +26,7 @@
     {
         "id": 102,
         "title": "Шикарная горжетка из рыжей лисы",
-        "price": 5000,
+        "price": 4500,
         "category": "furs",
         "images": [
             "https://res.cloudinary.com/dfphvshby/image/upload/v1773272083/aves-web/product_102_1.jpg",
@@ -326,7 +326,7 @@
     {
         "id": 115,
         "title": "Песцовая горжетка \"Мадонна\"",
-        "price": 12000,
+        "price": 9000,
         "category": "furs",
         "images": [
             "https://res.cloudinary.com/dfphvshby/image/upload/v1773272107/aves-web/product_115_1.jpg",
@@ -527,7 +527,7 @@
     {
         "id": 125,
         "title": "Горжетка из чёрной норки с хвостиками",
-        "price": 7000,
+        "price": 5000,
         "category": "furs",
         "images": [
             "https://res.cloudinary.com/dfphvshby/image/upload/v1773272122/aves-web/product_125_1.jpg",
@@ -2068,16 +2068,18 @@
         "description": "Стилизация 19-й век. Подходит для балов, мероприятий и фотосессий.",
         "details": {
             "Тип": "Бальные платья 19-й век",
-            "Размеры": "38-44 (рост 163)",
+            "Размеры": "38-42 (рост 163)",
             "Аренда": "5 000 ₽",
             "Залог": "15 000 ₽",
             "Особенности": "Бальное платье, кринолин стоимость 500 ₽. Бальное платье регулируется шнуровкой."
         },
         "slug": "balnoe-plate-shantili",
         "colors": [
-            "зеленый",
-            "черный"
-        ]
+            "черный",
+            "зеленый"
+        ],
+        "hidden": false,
+        "updatedAt": "2026-12-16T09:01:53.485Z"
     },
     {
         "id": 343,
@@ -4663,7 +4665,9 @@
         "slug": "kimono-vintazhnoe-haori-iz-shelka",
         "colors": [
             "красный"
-        ]
+        ],
+        "hidden": true,
+        "updatedAt": "2026-12-16T08:54:48.947Z"
     },
     {
         "id": 595,
@@ -4729,7 +4733,9 @@
         "slug": "kimono-vintazhnoe-haori-60-70gg",
         "colors": [
             "розовый"
-        ]
+        ],
+        "hidden": true,
+        "updatedAt": "2026-12-16T08:54:32.909Z"
     },
     {
         "id": 598,
@@ -7330,7 +7336,9 @@
         "slug": "kole-s-zhemchugom",
         "colors": [
             "белый"
-        ]
+        ],
+        "hidden": true,
+        "updatedAt": "2026-12-16T08:55:57.126Z"
     },
     {
         "id": 941,
@@ -9809,7 +9817,7 @@
     },
     {
         "id": 1207,
-        "title": "Раоlo Соnte",
+        "title": "Paolo Conte",
         "price": 1000,
         "category": "belt-shoes",
         "images": [
@@ -9828,7 +9836,9 @@
         "colors": [
             "черный",
             "золотой"
-        ]
+        ],
+        "hidden": true,
+        "updatedAt": "2026-12-16T09:00:07.464Z"
     },
     {
         "id": 1208,
@@ -10414,7 +10424,9 @@
         "colors": [
             "фиолетовый",
             "зеленый"
-        ]
+        ],
+        "hidden": true,
+        "updatedAt": "2026-12-16T08:58:46.287Z"
     },
     {
         "id": 1236,
@@ -10733,7 +10745,9 @@
         "slug": "vintazhnaya-obuv-1251",
         "colors": [
             "черный"
-        ]
+        ],
+        "hidden": true,
+        "updatedAt": "2026-12-16T08:56:47.995Z"
     },
     {
         "id": 1252,
@@ -11192,8 +11206,8 @@
     },
     {
         "id": 1305,
-        "title": "Испанский винтажный веер",
-        "price": 1000,
+        "title": " Большой винтажный испанский веер ",
+        "price": 1500,
         "category": "gloves-fans",
         "images": [
             "https://res.cloudinary.com/dfphvshby/image/upload/v1773273300/aves-web/product_1305_3.jpg",
@@ -11202,14 +11216,16 @@
         "description": "Большой бледно-желтый испанский веер. Основание пластик,имитация слоновой кости,ажурный с нанесенным золотым орнаментом. Экран из плотной ткани,украшенный кружевом и расписанный вручную,Цветы\" и с автографом автора. Длина в сложенном виде 32 см Длина в развороте 59 см",
         "details": {
             "Тип": "Веер",
-            "Аренда": "1 000 ₽",
+            "Аренда": "1 500 ₽",
             "Залог": "5 000 ₽"
         },
         "slug": "ispanskiy-vintazhnyy-veer",
         "colors": [
-            "бежевый",
-            "красный"
-        ]
+            "красный",
+            "бежевый"
+        ],
+        "hidden": false,
+        "updatedAt": "2026-12-16T08:57:38.887Z"
     },
     {
         "id": 1306,
@@ -12114,7 +12130,9 @@
         "colors": [
             "розовый",
             "серый"
-        ]
+        ],
+        "hidden": true,
+        "updatedAt": "2026-12-16T08:55:49.955Z"
     },
     {
         "id": 1406,
@@ -12238,7 +12256,9 @@
         "slug": "veer-krasnyy-1412",
         "colors": [
             "красный"
-        ]
+        ],
+        "hidden": true,
+        "updatedAt": "2026-12-16T08:55:33.752Z"
     },
     {
         "id": 1413,
@@ -13763,7 +13783,9 @@
         "slug": "plasch-zamsha-shokolad",
         "colors": [
             "бежевый"
-        ]
+        ],
+        "hidden": true,
+        "updatedAt": "2026-12-16T08:55:17.485Z"
     },
     {
         "id": 1611,
